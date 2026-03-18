@@ -1,0 +1,471 @@
+/* this basically tells us that whatever properties have been mentioned , we would be able to access it from 
+entire vatiables */
+:root {
+    /* colour schemes for the website to be designed all the colour schemes in which the website should be designed*/
+    --primary: #4361ee;
+    --primary-light: #4895ef;
+    --secondary: #3f37c9;
+    --dark: #1a1a2e;
+    --light: #f8f9fa;
+    --success: #46b327;
+    --danger: #f72585;
+    --warning: #f8961e;
+    --border-radius: 12px;
+    --delete: #d52234;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+/* for different browsers , we can have different configurations which might create an issue this we would be
+needing to reset the value for css to margin and padding as 0 */
+/* thus we would be having the margin , padding to be set as 0 */
+
+* {
+    margin: 0;
+    padding: 0;
+    /* this basically tells us that the width I am applying applies to margin , padding and content
+    not only the content part , content-box means this applies to the content part but border box means this applies to
+    margin , padding and content as well*/
+    box-sizing: border-box;
+}
+
+/* this applies onto the whole body so whenever we have the body this applies to the whole body */
+body {
+    /* font family has 2 params one is the font this applies which has been mentioned and if this font is not 
+    avialable then we would be needing to have a roll back font which is mentioned in params 2 */
+    font-family: "Inter" , sans-serif;
+    /* entire background colour for the website */
+    background-color: #f5f7fb;
+    /* text colour generally color inside any field means text colour */
+    color: var(--dark);
+    /* line height means the difference between 2 lines height normally this is one , we can change*/
+    line-height: 1.6;
+}
+/* fetching this from html containers and applies for entire container*/
+.container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    /* padding 2 rem means that 2 * 60 which is 120px as 1 rem means  60 px*/
+    padding: 2rem;
+}
+
+/* under header comes class and buttons changes for the entire headers*/
+header {
+    /* display flex would bxe converting them into one single flex box and as padding is 2 rem so this
+    will automatically convert them to a flex kind of structure "flex is horizontal and flexbox is vertical"*/
+    display: flex;
+    /* after displaying , this would be putting the space between them as much as possible by n items
+    as much space is left divide this between the elements */
+    justify-content: space-between;
+    /* then align the items in the center means the content to be aligned in the center*/
+    align-items: center;
+    /* now this will have 2 rem more margin means the box is bigger now */
+    margin-bottom: 2rem;
+}
+
+/* implementing the css on the logo class */
+.logo {
+    /* once again display flex means horizontal alignment and then align at center means this will being to the center */
+    display: flex;
+    align-items: center;
+    /* gap means gap between the icon and the span ot whatever items are there gap between them*/
+    gap: 0.5rem;
+    /* this is to increase the font size for the entire logo */
+    font-size: 1.5rem;
+    /* this is to bold the items */
+    font-weight: 700;
+    /* change the colour for the website */
+    color: var(--primary);
+}
+
+/* changing the icon as this comes under i tag inside the logo */
+.logo i {
+    font-size: 1.8rem;
+}
+
+/* now cognideck is complete , we would be needing to move for the button which is btn and btn primary */
+.btn {
+    /* we would be needing to set the padding , padding means above teh study all button , we would be needing
+    to put the increase the size of button this means 0.75 from above and below and 1.5 from left and right*/
+    padding: 0.75rem 1.5rem;
+    /* this will be erasing all the borders */
+    border: none;
+    /* border radius basically gives curves to the border */
+    border-radius: var(--border-radius);
+    /* bolding the fonts */
+    font-weight: 600;
+    /* when we would be hovering over the study this would be showing another pointer */
+    cursor: pointer;
+    /* once again we need to have inline flex because this would flex the design in the horizontal manner */
+    display: inline-flex;
+    align-items: center;
+    /* this the gap between the icon and the text */
+    gap: 0.5rem;
+}
+
+/* you can fetch the same class again and again because 2 classes have been mentioned */
+.btn-primary {
+    background-color: var(--primary);
+    /* this is the colour for the text box */
+    color: white;
+}
+
+/* this is when we would be needing to hover over the study icon */
+.btn-primary:hover {
+    /* so when you would be hovering , the colour should be secondary colour */
+    background-color: var(--secondary);
+    /* this would be going up in Y direction by 2 pixels */
+    transform: translateY(-2px);
+}
+/* we would be needing to transfer the main content */
+.main-content {
+    /* flex and flexbox were 1d objects but this display: grid is an 2d object which basically means it usually
+    alignes in a 2d way */
+    display: grid;
+    /* so now this grid would be dividing the grid in the ratio of 1 : 2 */
+    grid-template-columns: 1fr 2fr;
+    /* now whatever content you would be writing in the second grid , that should have the gap as 2 rem */
+    gap: 2rem; 
+}
+
+/* this basically means that the work order below the width of 768 px we would be  having the css applied*/
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+/* flashcard font basically contains the front , back and also the title so all the css would be applied on that */
+.flashcard-form {
+    background-color: white;
+    /* this would be having the box size from each and every place as 1.5 rem */
+    padding: 1.5rem;
+    /* border radius basically removes the curves and sets to radius */
+    border-radius: var(--border-radius);
+    /* this would be giving a shadow to the box */
+    box-shadow: var(--shadow);
+    /* this will make sure whats the height of the box basically when we would be writing what would be box height */
+    height: fit-content;
+    /* thus the position should be sticky and from the top and this shouldnt come more that 2px */
+    position: sticky; 
+    top: 2rem;
+}
+/* now form group is for each of the forms , then here we would be having the form group for each of the margins */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+/* this we would be using for the input type means we would be needing to modify the input types */
+.form-control {
+    /* width 100 % means this will now cover the entire box inside the  */
+    width: 100%;
+    /* each block should have a 1.5m padding */
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    /* this would be adding radius to the border */
+    border-radius: var(--border-radius);
+    /* change in the font family */
+    font-family: inherit;
+    /* transition should be the way we have kept this as 3 seconds */
+    transition: var(--transition);  
+}
+/* this we have made when we would be focusing on the text or basically we would be typing the text */
+.form-control:focus {
+    /* at first this was appearing blue in colour , now if you click this , this wouldnt be appearing */
+    outline: none;
+    /* border colour means when you would be clicking on that , there would be a colour appearing */
+    border-color: var(--primary); 
+    /* now when you would be clicking on the box , a shadow would be appearing */
+    box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);  
+}
+/* now the text area is present only at 2 places one is basically at front and one is at the back */
+textarea.form-control {
+    /* this would be making the min height as 100 */
+    min-height: 100px;
+    /* this would be resizing the size as vertical */
+    resize: vertical;
+}
+/* now we would be coming to the form actions part , this means to the save button and to the clear button part */
+.form-actions { 
+    display: flex;
+    /* this will be having the gap into picture */
+    gap: 1rem;
+    /* this shoudl be having a 1.5rem from top */
+    margin-top: 1.5rem;
+}
+
+/* this would be having the control over all the actions bar which means  */
+.actions-bar {
+    /* converting into one horizontal converter */
+    display: flex;
+    /* in case of any content this should be specifying the content in between */
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+/* this is basically printing the 0 flashcards scenario  */
+.stats {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* this is basically for the slash card container because when everything is empty , changes should be reflected */
+.flashcards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    /* now this gap would be 1.5rem so the division part is 1.5rem */
+    gap: 1.5rem;
+}
+/* empty state will implement the css for all the 3 classes */
+.empty-state {
+    /* align the text to the center and make the padding as 3 rem */
+    text-align: center;
+    padding: 3rem;
+    /* here a box should be coming */
+    background-color: white;
+    box-shadow: var(--shadow);
+    /*now here the grid coloumn 1 -1 means whatever left over space should be there , this would be covering that
+    so whatever left over space would be there this should be covering the respective state  */
+    grid-column: 1 / -1;
+}
+/* now for the icon */
+.empty-state i {
+    /* though the font size would only be increasing the size of the image still fornt size should match*/
+    font-size: 3rem;
+    color: var(--primary-light);
+    /* this should have a margin which is more than 1rem */
+    margin-bottom: 1rem; 
+}
+/* this is for the header and also the paragraph */
+
+.empty-state h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+  
+  .empty-state p {
+    color: #777;
+    margin-bottom: 1.5rem;
+  }
+
+/*  now we would be editing the toast element */
+.toast {
+    position: fixed;
+    /* now this is coming at the bottom right */
+    bottom: 2rem;
+    right: 2rem;
+    background-color: var(--dark);
+    color: white;
+    padding: 1rem 1.5rem;
+    /* this is to remove the curves */
+    border-radius: var(--border-radius);
+    /* if I would be implementing this transform , this would be coming from the down and would be popping up */
+    transform: translateY(100px);
+    box-shadow: var(--shadow);
+    /* this will make the toast element not present at that place */
+    opacity: 0;
+    z-index: 1001;
+    transition: var(--transition);
+}
+
+/* now we would be printing the show toast functionality */
+.toast.show {
+    transform: translateY(0);
+    /* thus now the toast .show should be coming and then we would be needing to change the opacity to 1 */
+    opacity: 1;
+}
+/* this is for the success scenarion when the function is successful */
+.toast.success {
+    background-color: var(--success);
+}
+/* this should be change the scenario when we have no toasts so we can save it in danger colour */
+.toast.error {
+    background-color: var(--danger);
+}
+/* this would be the delete scenario to show the text when we would be needing to delete the element */
+.toast.delete {
+    background-color: var(--delete);
+}
+/* changing the css for one single flash cards and this class is been fetched from js not html*/
+.flashcard {
+    background-color: white;
+    /* used basically to cut the shapes or edges */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    /* over flow hidden means if this overflows then we would be able to maintain the 
+    overflowing object by hiding this */
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+/* now what should be happeneing when we would be hivering over the flashcards */
+.flashcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+/* this class is avialable while creating the HTML for the flash cards inside foreach inside js */
+.flashcard-content {
+    padding: 1.5rem;
+    position: relative;
+    min-height: 200px;
+    /* display type flex means this will be having in flexbox */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* this is for the title the title which we would be getting from the input and this is also 
+present which creating the html inside JS and this should be having primary colours*/
+.flashcard-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+/* flashcard body basically refers to the front of the flashcard */
+.flashcard-body {
+    color: #555;
+}
+/* flashcard actions tells where the button container should be present */
+.flashcard-actions {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* this class is only for the buttons and that how the buttons would be placed */
+.flashcard-actions button{
+    background-color: none ;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+/* this would be coming when we would be hivering over the buttons inside css */
+.flashcard-actions button:hover {
+    color: var(--primary);
+}
+
+/* now we would be implementing the css for the modal which would be shown when we would be clicking the graduation
+button*/
+/* thus implementing the css for the study mode class */
+.study-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* and when we would be clicking on study buttion all the portion should become black and that box should be 
+    remaining white */
+    /* rgba basically means how much opacity you want means colour + opacity = rgba and 0.8 means this should have */
+    /* opacity : 80 percent; */
+    background-color: rgba(0, 0, 0, 0.8);
+    /* now this should be coming inside a flex box */
+    display: flex;
+    /* this would be bringing the content to the center which is basically the justification content */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    /* pointer events should be none because this shouldnot allow any of the pointer events to be headed on this
+    means this shouldnot allow any of the pointer events to be hovering over this*/
+    pointer-events: none;
+    /* z-index: 1000; */
+    transition: var(--transition);
+}
+
+/* now we would be having the study card means we would be having the study card functionality
+so that this reflects as a card */
+
+.study-card {
+    /* this the background colour should be white */
+    background-color: white;
+    /* the border radius is basically to flip the card */
+    border-radius: var(--border-radius);
+    /* so this basically tells that the width should be 90 percentof the total screen */
+    width: 90%;
+    /* and the max width should be 600 px means max will be 60 % or the width which is there */
+    max-width: 600px;
+    min-height: 400px;
+    /* padding should be 2 rem */
+    padding: 2rem;
+    /* now this should have the display as flex and the direction should be coloumn */
+    /* so now there are 2 divs and if I would be keeping the scenario as flex then this would be divided */
+    display: flex;
+    flex-direction: column;
+    /* the content should be center */
+    justify-content: center;
+    /* this would align all the items in the center */
+    align-items: center;
+    position: relative;
+    /* thus this would be having the transform style as preserve 3d this should be having the style
+    as preserve 3d means this would be keeping the front and back part of the things as same */
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+
+/* now we would be needing to add the active class means what happens when we would be setting that active */
+.study-mode.active {
+    opacity: 1;
+    pointer-events: all;
+}
+/* now what would be happening , when I would be clicking on flip , this should be flipping 180 degree in y direction */
+.study-card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* now we would be needing to keep the study card-back as absolute so that it doesnt get out from position and 
+backface visibility as hidden */
+.study-card-front {
+    position: absolute;
+    backface-visibility: hidden;
+    text-align: center;
+    padding: 2rem;
+}
+.study-card-back {
+    position: absolute;
+    backface-visibility: hidden;
+    text-align: center;
+    padding: 2rem;
+}
+/* very very important that is when I am in the front of an study card so I wont be able to change anything
+in the back of the study card thus the back should be flipped always by 180 degree */
+
+/* this should be by default behaviour means that the back of the study card should be transformed by 180 degrees*/
+
+/* so default rotating by 180 degrees */
+
+/* but now what is happening is that this is rotating the content by 180 degree thus we need to keep the pos as absolute
+ */
+.study-card-back {
+    transform: rotateY(180deg);
+}
+
+/* now we would be changing the heading of the front title */
+.study-card h2{
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary)
+}
+.study-card p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+}   
+
+/* this is basically the implementation for the close study means this is used for close
+study */
+.close-study {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #777;
+    cursor: pointer;
+}
+/* this is to make the button as interactive */
+.close-study:hover {
+    color: var(--danger);
+}

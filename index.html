@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COGNIDECK | Learn Better</title>
+    <!-- importing from google fonts -->
+    <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <!-- linking the image for image to be present at the new tab -->
+    <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>"
+    />
+    <!-- import the font awesome -->
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+    />
+    <!-- linking the css -->
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <section class="container">
+        <header>
+            <!-- this is for the logo -->
+             <div class="logo">
+                <!-- making of the icon -->
+                <i class="fas fa-layer-group"></i>
+                <!-- displaying the text here -->
+                <span>COGNIDECK</span>
+             </div>
+             <!-- making of the buttons -->
+            <button id="studyAllBtn" class="btn btn-primary">
+                <i class="fas fa-graduation-cap"></i> Study All
+            </button>
+        </header>
+        <!-- header is complete , we would be needing to make a flashcard form -->
+         <div class="main-content">
+            <!-- this is a flashcard form and inside this flashcard form we would be having the heading
+             and we would be having the  title , front and back content-->
+            <div class="flashcard-form">
+                <h2>Create New Flashcard</h2>
+                <!-- this is regarding the title form inside the flashcard -->
+                 <div class="form-group">
+                    <label for="flashcardTitle">Title</label>
+                    <!-- this is an input type with an unique id now you have placeholders which help in entering the title -->
+                    <input type="text" id="flashcardTitle" class="form-control" placeholder="Enter title...">
+                 </div>
+                 <!-- this is regarding inserting the front content and also inserting the back content -->
+                  <div class="form-group">
+                    <label for="flashcardFront">Front Content</label>
+                    <!-- here as the text is more so we would be needing to have a front flash cards -->
+                    <textarea id="flashcardFront" class="form-control" placeholder="Enter front content..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="flashcardBack">Back Content</label>
+                    <textarea id="flashcardBack" class="form-control" placeholder="Enter Back content..."></textarea>
+                  </div>
+                  <!-- now 2 buttons are been needed one is basically the save and one basically the erase which 
+                   would be done by the i class and from font awesome -->
+                   <div class="form-actions">
+                    <!-- as save buttons refers to the primary class for that this is blue -->
+                        <button id="saveFlashcardBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                        <!-- clear refers to clear means this will clear everything inside the bucket -->
+                        <button id="clearFormBtn" class="btn btn-outline">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                   </div>
+                </div>
+            <div class="flashcards-section">
+                <div class="actions-bar">
+                    <!-- this is a class which would be displaying 0 flashcards and for action bar , we  need to display 0 flashcards-->
+                    <div class="stats" id="statsDisplay">0 flashcards</div>
+                </div>
+                <div class="flashcards-container" id="flashcardsContainer">
+                    <!-- this is the class for empry state -->
+                    <div class="empty-state">
+                        <!-- thus we woudl be fetching the flashcards and then we would be checking no 
+                            flashcards yet should be there -->
+                        <i class="fas fa-layer-group"></i>
+                        <h3>No Flashcards Yet</h3>
+                        <!-- this is just to print the new flashcards -->
+                        <p>Create your first flashcard to get started!</p> 
+                    </div>
+                </div> 
+            </div>
+         </div>
+    </section>
+    <!-- implementing the modal  this means when you would be hitting the study btn , a modal would be showing-->
+     <div class="study-mode" id="studyMode">
+        <div class="study-card" id="studyCard">
+            <!-- now we would be implementing the cross button means when we would be closing the button would
+             be closing -->
+             <button class="close-study" id="closeStudy">
+                <i class="fas fa-times"></i>
+             </button>
+             <!-- now we would be having the study card front and would be checking the things inside studycard front -->
+              <div class="study-card-front">
+                <h2 id="studyFrontTitle">Front Title</h2>
+                <p id="studyFrontContent">Front Content Goes Here</p>
+                <!-- this is the implementation for the study card button which would be flipping -->
+                 <!-- this should be including both the properties for the functions -->
+                <button class="btn btn-primary" id="flipStudyCardBtn">
+                    <i class="fas fa-redo"></i>Flip Card
+                </button>
+              </div>
+              <!-- this would be the implementation for the study card back and whatever has been mentioned in the back -->
+              <div class="study-card-back">
+                <h2>Anwser</h2>
+                <p id="studyBackContent">Back content goes here...</p>
+              </div>
+        </div>
+     </div>
+    <!-- implement the empty flashcard functionality as this is not the main content so we wouldnt be needing this -->
+    <div class="toast" id="toast"></div>
+    <!-- and here we would be llinking js with css , html -->
+    <script src="./script.js"></script>
+</body>
+</html>
